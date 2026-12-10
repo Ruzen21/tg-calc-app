@@ -1,42 +1,157 @@
 (function () {
   "use strict";
 
-  // Настройка контакта Саши — впиши сюда свой @username без @ перед выкладкой
   var CONFIG = {
-    telegramUsername: "", // например: "sasha_it_ekb"
-    authorName: "Саша",
+    telegramUsername: "", // Впишем рабочий @username Саши сразу после подтверждения
     city: "Екатеринбург"
   };
 
-  var TYPES = {
-    site: { name: "Сайт / Лендинг", base: 15000, days: 4 },
-    bot: { name: "Telegram-бот", base: 12000, days: 3 },
-    tma: { name: "Telegram Mini App", base: 22000, days: 5 },
-    tool: { name: "Генератор КП / Мини-CRM", base: 25000, days: 6 }
+  var HERO_SLIDES = [
+    {
+      id: "site",
+      status: "Запуск до Нового года · ИП",
+      title: "Сайты",
+      price: "от 15 000 ₽",
+      desc: "Быстрый сайт с калькулятором и заявками в Telegram за 4 дня",
+      img: "./assets/card-site.jpg"
+    },
+    {
+      id: "tma",
+      status: "Хит 2026 · Открывается в Telegram",
+      title: "Боты и Mini Apps",
+      price: "от 12 000 ₽",
+      desc: "Витрина, калькулятор, запись и приём оплат прямо внутри Telegram",
+      img: "./assets/card-tma.jpg"
+    },
+    {
+      id: "tool",
+      status: "B2B-инструмент · Кейс 700к+",
+      title: "Генератор КП",
+      price: "от 25 000 ₽",
+      desc: "Дизайнерские PDF-предложения A4 за минуту вместо возни в Word",
+      img: "./assets/card-kp.jpg"
+    }
+  ];
+
+  var SERVICES = [
+    {
+      id: "site",
+      cat: "site",
+      calcType: "site",
+      tag: "Хит · Сайты",
+      title: "Сайт под ключ",
+      short: "Чистый код, мобильная версия, калькулятор и заявки в TG",
+      desc: "Делаю быстрые сайты без тяжёлых конструкторов: идеально открываются на телефоне, заявки мгновенно падают в Telegram.",
+      format: "HTML / JS / TimeWeb, без конструкторов",
+      price: 15000,
+      term: "от 4 дней",
+      days: 4,
+      img: "./assets/card-site.jpg"
+    },
+    {
+      id: "bot",
+      cat: "bot",
+      calcType: "bot",
+      tag: "Хит · Боты",
+      title: "Telegram-бот",
+      short: "Квиз, расчёт цены, запись 24/7 и передача лидов в CRM",
+      desc: "Бот отвечает клиентам ночью, считает стоимость по параметрам и сразу передаёт тёплую заявку менеджеру.",
+      format: "Бот в Telegram + хостинг и уведомления",
+      price: 12000,
+      term: "от 3 дней",
+      days: 3,
+      img: "./assets/card-bot.jpg"
+    },
+    {
+      id: "tma",
+      cat: "tma",
+      calcType: "tma",
+      tag: "Новинка · TMA",
+      title: "Telegram Mini App",
+      short: "Такое же приложение, как это — каталог, калькулятор, мини-CRM",
+      desc: "Полноценное приложение прямо внутри Telegram без скачивания из App Store. Витрина, расчёт стоимости, корзина и оплата.",
+      format: "WebApp внутри Telegram (iOS / Android)",
+      price: 22000,
+      term: "от 5 дней",
+      days: 5,
+      img: "./assets/card-tma.jpg"
+    },
+    {
+      id: "tool",
+      cat: "tool",
+      calcType: "tool",
+      tag: "B2B · Хит",
+      title: "Генератор КП / CRM",
+      short: "Автоматическая сборка дизайнерских PDF-КП A4 и учёт заявок",
+      desc: "Менеджер вводит цифры — через 30 секунд получает аккуратную PDF-презентацию A4, которую не стыдно отправить директору.",
+      format: "Веб-инструмент на TimeWeb для команды",
+      price: 25000,
+      term: "от 5 дней",
+      days: 5,
+      img: "./assets/card-kp.jpg"
+    },
+    {
+      id: "fix",
+      cat: "pilot",
+      calcType: "site",
+      tag: "Пилот · 1–2 дня",
+      title: "Починка под телефон",
+      short: "Исправлю поехавшую вёрстку, кнопку записи и скорость загрузки",
+      desc: "Быстрый входной пилот: убираю дыры на вашем текущем сайте, из-за которых сливается бюджет Яндекс Директа с мобильных.",
+      format: "Точечная доработка текущего сайта",
+      price: 7000,
+      term: "1–2 дня",
+      days: 2,
+      img: "./assets/card-site.jpg"
+    },
+    {
+      id: "calc-widget",
+      cat: "pilot",
+      calcType: "site",
+      tag: "Быстрый рост",
+      title: "Калькулятор на сайт",
+      short: "Интерактивный расчёт стоимости + отправка заявки в Telegram",
+      desc: "Встраиваю живой калькулятор сметы на ваш текущий сайт — клиенты сами считают цену и оставляют контакт.",
+      format: "Готовый модуль на любой сайт",
+      price: 9000,
+      term: "2 дня",
+      days: 2,
+      img: "./assets/card-tma.jpg"
+    }
+  ];
+
+  var CALC_TYPES = {
+    site: { name: "Сайт", base: 15000, days: 4, img: "./assets/card-site.jpg" },
+    bot: { name: "Telegram-бот", base: 12000, days: 3, img: "./assets/card-bot.jpg" },
+    tma: { name: "Mini App", base: 22000, days: 5, img: "./assets/card-tma.jpg" },
+    tool: { name: "Генератор КП / CRM", base: 25000, days: 5, img: "./assets/card-kp.jpg" }
   };
 
-  var SCALES = {
-    mvp: { label: "Пилот", mult: 0.72, daysDelta: -1, desc: "Быстрый старт и проверка гипотезы" },
-    std: { label: "Стандарт", mult: 1.0, daysDelta: 0, desc: "Готовый продукт под ключ" },
-    pro: { label: "Максимум", mult: 1.5, daysDelta: 2, desc: "Расширенная логика и доп. экраны" }
-  };
+  var SCALES = [
+    { key: "mvp", label: "Пилот", mult: 0.72, daysDelta: -1, desc: "Быстрый старт и тест гипотезы" },
+    { key: "std", label: "Стандарт", mult: 1.0, daysDelta: 0, desc: "Готовый продукт под ключ" },
+    { key: "pro", label: "Максимум", mult: 1.5, daysDelta: 2, desc: "Расширенная логика и доп. экраны" }
+  ];
 
-  var ADDONS = {
-    calc: { name: "Калькулятор цены / квиз", price: 5000, days: 1 },
-    tglead: { name: "Заявки сразу в Telegram", price: 3000, days: 0 },
-    crm: { name: "Интеграция с CRM / Таблицей", price: 6000, days: 1 },
-    pay: { name: "Онлайн-оплата (ЮKassa / СБП)", price: 6000, days: 1 },
-    host: { name: "Запуск на TimeWeb + домен", price: 3000, days: 0 },
-    support: { name: "Поддержка 1 месяц после сдачи", price: 7000, days: 0, monthly: true }
-  };
+  var MODULES = [
+    { key: "calc", name: "Калькулятор цены / квиз", sub: "Интерактивный расчёт сметы (+1 день)", price: 5000, days: 1 },
+    { key: "tglead", name: "Заявки сразу в Telegram", sub: "Мгновенное уведомление в ваш чат", price: 3000, days: 0 },
+    { key: "crm", name: "Интеграция с CRM / Таблицей", sub: "Передача лидов без ручного переноса (+1 дн.)", price: 6000, days: 1 },
+    { key: "pay", name: "Онлайн-оплата (ЮKassa / СБП)", sub: "Приём оплат внутри сайта или бота (+1 дн.)", price: 6000, days: 1 },
+    { key: "host", name: "Запуск на TimeWeb + домен", sub: "Полная настройка хостинга под ключ", price: 3000, days: 0 },
+    { key: "support", name: "Поддержка 1 месяц", sub: "Правки, обновление акций и присмотр", price: 7000, days: 0, monthly: true }
+  ];
 
   var state = {
-    tab: "calc",
-    type: "site",
-    scale: "std",
-    addons: { calc: true, tglead: true, crm: false, pay: false, host: false, support: false },
+    nav: "shop",
+    heroIdx: 0,
+    cat: "all",
+    calcType: "site",
+    scaleIdx: 1,
+    modules: { calc: true, tglead: true, crm: false, pay: false, host: false, support: false },
     clientName: "",
-    displayedPrice: 23000
+    activeService: null,
+    activeTariffIdx: 1
   };
 
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -55,9 +170,8 @@
     try {
       tg.ready();
       tg.expand();
-      if (tg.colorScheme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
+      if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#0C0D12");
+      if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#0C0D12");
     } catch (e) {}
   }
 
@@ -65,123 +179,304 @@
     return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
   }
 
-  function roundTo500(n) {
+  function round500(n) {
     return Math.round(n / 500) * 500;
   }
 
+  // Toast & Copy
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+
+  function copyText(text, msg) {
+    function ok() {
+      haptic("success");
+      showToast(msg || "Скопировано");
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok).catch(fb);
+    } else {
+      fb();
+    }
+    function fb() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function openExternal(url) {
+    haptic("select");
+    if (tg && typeof tg.openLink === "function") tg.openLink(url);
+    else window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function openChat(prefill) {
+    haptic("select");
+    if (CONFIG.telegramUsername) {
+      var u = "https://t.me/" + CONFIG.telegramUsername;
+      if (prefill) u += "?text=" + encodeURIComponent(prefill);
+      if (tg && typeof tg.openTelegramLink === "function") tg.openTelegramLink(u);
+      else window.open(u, "_blank", "noopener,noreferrer");
+    } else {
+      copyText(prefill || "Привет, Саша! Хочу обсудить проект.", "Текст скопирован — вставьте в чат");
+    }
+  }
+
+  // ==================== HERO & SHOP ====================
+  function renderHero(idx) {
+    state.heroIdx = idx;
+    var slide = HERO_SLIDES[idx];
+    document.getElementById("hero-img").src = slide.img;
+    document.getElementById("hero-status").textContent = slide.status;
+    document.getElementById("hero-title").textContent = slide.title;
+    document.getElementById("hero-price").textContent = slide.price;
+    document.getElementById("hero-desc").textContent = slide.desc;
+
+    document.querySelectorAll(".hero-tab").forEach(function (btn, i) {
+      btn.classList.toggle("active", i === idx);
+    });
+  }
+
+  function renderShopGrid() {
+    var grid = document.getElementById("shop-grid");
+    var items = state.cat === "all"
+      ? SERVICES
+      : SERVICES.filter(function (s) { return s.cat === state.cat; });
+
+    grid.innerHTML = "";
+    items.forEach(function (item) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "prod-card";
+      card.innerHTML =
+        '<div class="prod-media">' +
+          '<img class="prod-img" src="' + item.img + '" alt="">' +
+          '<span class="prod-tag">' + item.tag + '</span>' +
+        '</div>' +
+        '<div class="prod-body">' +
+          '<div class="prod-title">' + item.title + '</div>' +
+          '<div class="prod-desc">' + item.short + '</div>' +
+          '<div class="prod-foot">' +
+            '<div><div class="prod-price">' + formatRub(item.price) + '</div><div class="prod-term">' + item.term + '</div></div>' +
+            '<span class="plus-btn" aria-hidden="true">+</span>' +
+          '</div>' +
+        '</div>';
+      card.addEventListener("click", function () { openServiceSheet(item); });
+      grid.appendChild(card);
+    });
+  }
+
+  // ==================== SERVICE DETAIL SHEET ====================
+  var backdrop = document.getElementById("backdrop");
+  var serviceSheet = document.getElementById("service-sheet");
+  var kpSheet = document.getElementById("kp-sheet");
+
+  function closeAllSheets() {
+    backdrop.classList.remove("open");
+    serviceSheet.classList.remove("open");
+    kpSheet.classList.remove("open");
+    setTimeout(function () {
+      backdrop.hidden = true;
+      serviceSheet.hidden = true;
+      kpSheet.hidden = true;
+    }, 260);
+  }
+
+  function renderServiceTariffs() {
+    var s = state.activeService;
+    if (!s) return;
+    var row = document.getElementById("sd-tariffs");
+    row.innerHTML = "";
+    SCALES.forEach(function (sc, idx) {
+      var price = round500(s.price * sc.mult);
+      var days = Math.max(1, s.days + sc.daysDelta);
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "tariff-card" + (idx === state.activeTariffIdx ? " active" : "");
+      card.innerHTML =
+        '<div class="tf-name">' + sc.label + '</div>' +
+        '<div class="tf-price">' + formatRub(price) + '</div>' +
+        '<div class="tf-days">' + days + '–' + (days + 1) + ' дн.</div>';
+      card.addEventListener("click", function () {
+        state.activeTariffIdx = idx;
+        renderServiceTariffs();
+        haptic("select");
+      });
+      row.appendChild(card);
+    });
+
+    var activeScale = SCALES[state.activeTariffIdx];
+    var finalPrice = round500(s.price * activeScale.mult);
+    var finalDays = Math.max(1, s.days + activeScale.daysDelta);
+    document.getElementById("sd-price").textContent = formatRub(finalPrice);
+    document.getElementById("sd-days").textContent = "Срок: " + finalDays + "–" + (finalDays + 1) + " дн.";
+    document.getElementById("sd-get-kp").textContent = "Собрать КП · " + formatRub(finalPrice);
+  }
+
+  function openServiceSheet(service) {
+    state.activeService = service;
+    state.activeTariffIdx = 1;
+    document.getElementById("sd-img").src = service.img;
+    document.getElementById("sd-tag").textContent = service.tag;
+    document.getElementById("sd-title").textContent = service.title;
+    document.getElementById("sd-desc").textContent = service.desc;
+    document.getElementById("sd-format").textContent = service.format;
+    renderServiceTariffs();
+
+    backdrop.hidden = false;
+    serviceSheet.hidden = false;
+    kpSheet.hidden = true;
+    requestAnimationFrame(function () {
+      backdrop.classList.add("open");
+      serviceSheet.classList.add("open");
+    });
+    haptic("impact");
+  }
+
+  // ==================== CALCULATOR ====================
   function computeQuote() {
-    var t = TYPES[state.type];
-    var s = SCALES[state.scale];
-    var corePrice = roundTo500(t.base * s.mult);
-    var coreDays = Math.max(2, t.days + s.daysDelta);
+    var ct = CALC_TYPES[state.calcType];
+    var sc = SCALES[state.scaleIdx];
+    var corePrice = round500(ct.base * sc.mult);
+    var coreDays = Math.max(2, ct.days + sc.daysDelta);
+    var addPrice = 0;
+    var addDays = 0;
+    var selected = [];
 
-    var addonsPrice = 0;
-    var addonsDays = 0;
-    var selectedAddons = [];
-
-    Object.keys(ADDONS).forEach(function (key) {
-      if (state.addons[key]) {
-        var item = ADDONS[key];
-        addonsPrice += item.price;
-        addonsDays += item.days;
-        selectedAddons.push(item);
+    MODULES.forEach(function (m) {
+      if (state.modules[m.key]) {
+        addPrice += m.price;
+        addDays += m.days;
+        selected.push(m);
       }
     });
 
-    var fullPrice = corePrice + addonsPrice;
-    var fullDaysMin = coreDays + addonsDays;
-    var fullDaysMax = fullDaysMin + 1;
-
-    // Базовый вариант для сравнения в мини-КП (всегда ощутимо проще и дешевле)
-    var basePrice = addonsPrice > 0 ? corePrice : roundTo500(corePrice * 0.75);
-    var baseDaysMin = Math.max(2, coreDays - (addonsPrice > 0 ? 0 : 1));
-    var baseDaysMax = baseDaysMin + 1;
+    var fullPrice = corePrice + addPrice;
+    var fullDaysMin = coreDays + addDays;
+    var basePrice = addPrice > 0 ? corePrice : round500(corePrice * 0.75);
+    var baseDaysMin = Math.max(2, coreDays - (addPrice > 0 ? 0 : 1));
 
     return {
-      typeName: t.name,
-      scaleLabel: s.label,
+      typeName: ct.name,
+      scaleLabel: sc.label,
       corePrice: corePrice,
       basePrice: basePrice,
-      baseDays: baseDaysMin + "–" + baseDaysMax + " дн.",
+      baseDays: baseDaysMin + "–" + (baseDaysMin + 1) + " дн.",
       fullPrice: fullPrice,
-      fullDays: fullDaysMin + "–" + fullDaysMax + " дн.",
-      selectedAddons: selectedAddons
+      fullDays: fullDaysMin + "–" + (fullDaysMin + 1) + " дн.",
+      selected: selected
     };
   }
 
-  // Smooth rolling number for price
-  var animRaf = null;
-  function animatePrice(target) {
-    var el = document.getElementById("dock-price");
-    if (!el) return;
-    var start = state.displayedPrice;
-    if (start === target) {
-      el.textContent = formatRub(target);
-      return;
-    }
-    if (animRaf) cancelAnimationFrame(animRaf);
-    var startTime = performance.now();
-    var duration = 220;
-
-    function tick(now) {
-      var p = Math.min(1, (now - startTime) / duration);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var current = start + (target - start) * eased;
-      el.textContent = formatRub(current);
-      if (p < 1) {
-        animRaf = requestAnimationFrame(tick);
-      } else {
-        state.displayedPrice = target;
-        el.textContent = formatRub(target);
-      }
-    }
-    animRaf = requestAnimationFrame(tick);
-  }
-
-  function renderSummary() {
+  function renderCalculator() {
+    var ct = CALC_TYPES[state.calcType];
+    var sc = SCALES[state.scaleIdx];
     var q = computeQuote();
-    animatePrice(q.fullPrice);
-    var meta = document.getElementById("dock-meta");
-    if (meta) {
-      meta.textContent = q.fullDays + " · ИП · договор";
-    }
-    var scaleDesc = document.getElementById("scale-desc");
-    if (scaleDesc) {
-      scaleDesc.textContent = SCALES[state.scale].desc;
-    }
-  }
 
-  // Tabs
-  var tabsOrder = ["calc", "works", "process"];
-  function switchTab(tabName) {
-    state.tab = tabName;
-    var idx = tabsOrder.indexOf(tabName);
-    var thumb = document.getElementById("nav-thumb");
-    if (thumb) {
-      thumb.style.transform = "translateX(" + idx * 100 + "%)";
-    }
+    document.getElementById("calc-hero-img").src = ct.img;
+    document.getElementById("scale-title").textContent = sc.label;
+    document.getElementById("scale-sub").textContent = sc.desc;
+    var slider = document.getElementById("scale-slider");
+    slider.value = state.scaleIdx;
+    var pct = state.scaleIdx * 50;
+    slider.style.background = "linear-gradient(90deg, #FF7838 " + pct + "%, #1B1D27 " + pct + "%)";
 
-    document.querySelectorAll(".segmented-btn").forEach(function (btn) {
-      var active = btn.getAttribute("data-tab") === tabName;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
+    document.querySelectorAll(".ct-pill").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-type") === state.calcType);
+    });
+    document.querySelectorAll(".s-chip").forEach(function (b, idx) {
+      b.classList.toggle("active", idx === state.scaleIdx);
     });
 
-    tabsOrder.forEach(function (t) {
-      var view = document.getElementById("view-" + t);
-      if (view) view.hidden = t !== tabName;
+    var cnt = q.selected.length;
+    document.getElementById("calc-summary-label").textContent = "Итого за " + q.typeName + " (" + cnt + " мод.)";
+    document.getElementById("calc-price").textContent = formatRub(q.fullPrice);
+    document.getElementById("calc-days").textContent = q.fullDays;
+    document.getElementById("open-kp-btn").textContent = "Собрать мини-КП · " + formatRub(q.fullPrice);
+    document.getElementById("addons-count").textContent = "Модули в проекте (" + cnt + " из " + MODULES.length + ")";
+
+    var list = document.getElementById("module-list");
+    list.innerHTML = "";
+    MODULES.forEach(function (m) {
+      var on = !!state.modules[m.key];
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "mod-row" + (on ? " on" : "");
+      row.innerHTML =
+        '<span class="mod-check">' + (on ? "✓" : "") + '</span>' +
+        '<div class="mod-info"><div class="mod-name">' + m.name + '</div><div class="mod-sub">' + m.sub + '</div></div>' +
+        '<div class="mod-price">+' + formatRub(m.price) + (m.monthly ? "/м" : "") + '</div>';
+      row.addEventListener("click", function () {
+        state.modules[m.key] = !state.modules[m.key];
+        renderCalculator();
+        haptic("select");
+      });
+      list.appendChild(row);
     });
-
-    var dock = document.getElementById("calc-dock");
-    if (dock) {
-      dock.classList.toggle("hidden-dock", tabName !== "calc");
-    }
-
-    window.scrollTo({ top: 0, behavior: "instant" });
-    haptic("select");
   }
 
-  // Build plain-text KP for Telegram/WhatsApp
+  // ==================== KP SHEET & HISTORY ====================
+  var HISTORY_KEY = "sasha_ny_tma_history_v2";
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function saveHistory(q) {
+    var list = loadHistory();
+    list.unshift({
+      client: state.clientName.trim() || q.typeName,
+      sub: q.typeName + " · " + q.scaleLabel + " · " + q.fullDays,
+      price: q.fullPrice,
+      snap: {
+        calcType: state.calcType,
+        scaleIdx: state.scaleIdx,
+        modules: Object.assign({}, state.modules),
+        clientName: state.clientName
+      }
+    });
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 5))); } catch (e) {}
+    renderHistory();
+  }
+  function renderHistory() {
+    var panel = document.getElementById("history-panel");
+    var box = document.getElementById("history-list");
+    var list = loadHistory();
+    if (!list.length) { panel.hidden = true; return; }
+    panel.hidden = false;
+    box.innerHTML = "";
+    list.forEach(function (item) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hist-item";
+      b.innerHTML = '<div><div class="hist-name"></div><div class="hist-sub"></div></div><div class="hist-price"></div>';
+      b.querySelector(".hist-name").textContent = item.client;
+      b.querySelector(".hist-sub").textContent = item.sub;
+      b.querySelector(".hist-price").textContent = formatRub(item.price);
+      b.addEventListener("click", function () {
+        state.calcType = item.snap.calcType;
+        state.scaleIdx = item.snap.scaleIdx;
+        state.modules = Object.assign({}, item.snap.modules);
+        state.clientName = item.snap.clientName || "";
+        document.getElementById("client-name").value = state.clientName;
+        renderCalculator();
+        openKpSheet(false);
+      });
+      box.appendChild(b);
+    });
+  }
+
   function buildKpText(q) {
     var client = state.clientName.trim();
     var lines = [];
@@ -193,294 +488,149 @@
     lines.push("");
     lines.push("Вариант 2 — Полный: " + formatRub(q.fullPrice) + " (" + q.fullDays + ")");
     lines.push("• Основа (" + q.typeName + "): " + formatRub(q.corePrice));
-    q.selectedAddons.forEach(function (a) {
-      lines.push("• " + a.name + ": +" + formatRub(a.price) + (a.monthly ? "/мес" : ""));
+    q.selected.forEach(function (m) {
+      lines.push("• " + m.name + ": +" + formatRub(m.price) + (m.monthly ? "/мес" : ""));
     });
     lines.push("");
-    lines.push("Условия: договор ИП (" + CONFIG.city + "), предоплата 50/50, первый рабочий экран за 24–48 часов, гарантия на ошибки 30 дней.");
-    if (CONFIG.telegramUsername) {
-      lines.push("Контакт: @" + CONFIG.telegramUsername);
-    }
+    lines.push("Условия: договор ИП (" + CONFIG.city + "), оплата 50/50, первый рабочий экран за 24–48 часов, гарантия 30 дней.");
+    if (CONFIG.telegramUsername) lines.push("Контакт: @" + CONFIG.telegramUsername);
     return lines.join("\n");
   }
 
-  // Toast
-  var toastTimer = null;
-  function showToast(msg) {
-    var toast = document.getElementById("toast");
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.classList.remove("show");
-    }, 1800);
-  }
-
-  function copyText(text, successMsg) {
-    function done() {
-      haptic("success");
-      showToast(successMsg || "Скопировано");
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
-    } else {
-      fallback();
-    }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand("copy");
-        done();
-      } catch (e) {}
-      document.body.removeChild(ta);
-    }
-  }
-
-  // History persistence
-  var HISTORY_KEY = "sasha_tma_calc_history_v1";
-  function loadHistory() {
-    try {
-      return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveToHistory(q) {
-    var items = loadHistory();
-    var entry = {
-      id: Date.now(),
-      client: state.clientName.trim() || q.typeName,
-      subtitle: q.typeName + " · " + q.scaleLabel + " · " + q.fullDays,
-      price: q.fullPrice,
-      snapshot: {
-        type: state.type,
-        scale: state.scale,
-        addons: Object.assign({}, state.addons),
-        clientName: state.clientName
-      }
-    };
-    items.unshift(entry);
-    items = items.slice(0, 5);
-    try {
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(items));
-    } catch (e) {}
-    renderHistory();
-  }
-
-  function renderHistory() {
-    var block = document.getElementById("history-block");
-    var list = document.getElementById("history-list");
-    if (!block || !list) return;
-    var items = loadHistory();
-    if (!items.length) {
-      block.hidden = true;
-      return;
-    }
-    block.hidden = false;
-    list.innerHTML = "";
-    items.forEach(function (item) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "history-item";
-      btn.innerHTML =
-        '<div><div class="history-name"></div><div class="history-meta"></div></div>' +
-        '<div class="history-price"></div>';
-      btn.querySelector(".history-name").textContent = item.client;
-      btn.querySelector(".history-meta").textContent = item.subtitle;
-      btn.querySelector(".history-price").textContent = formatRub(item.price);
-      btn.addEventListener("click", function () {
-        applySnapshot(item.snapshot);
-        openSheet(false);
-      });
-      list.appendChild(btn);
-    });
-  }
-
-  function applySnapshot(snap) {
-    state.type = snap.type;
-    state.scale = snap.scale;
-    state.addons = Object.assign({}, snap.addons);
-    state.clientName = snap.clientName || "";
-    syncControlsToState();
-    renderSummary();
-  }
-
-  function syncControlsToState() {
-    document.querySelectorAll(".type-card").forEach(function (c) {
-      c.classList.toggle("active", c.getAttribute("data-type") === state.type);
-    });
-    document.querySelectorAll(".scale-pill").forEach(function (p) {
-      p.classList.toggle("active", p.getAttribute("data-scale") === state.scale);
-    });
-    document.querySelectorAll("[data-addon]").forEach(function (cb) {
-      var key = cb.getAttribute("data-addon");
-      cb.checked = !!state.addons[key];
-    });
-    var input = document.getElementById("client-name");
-    if (input) input.value = state.clientName;
-  }
-
-  // Bottom Sheet
-  var sheet = document.getElementById("kp-sheet");
-  var backdrop = document.getElementById("sheet-backdrop");
-
-  function openSheet(shouldSave) {
+  function openKpSheet(shouldSave) {
     var q = computeQuote();
-    if (shouldSave !== false) saveToHistory(q);
-
+    if (shouldSave !== false) saveHistory(q);
     var client = state.clientName.trim();
-    document.getElementById("sheet-kicker").textContent = client
-      ? "Расчёт для: " + client
-      : "Предварительный расчёт";
-    document.getElementById("sheet-title").textContent = q.typeName + " · " + q.scaleLabel;
-    document.getElementById("pkg-base-price").textContent = formatRub(q.basePrice);
-    document.getElementById("pkg-base-days").textContent = q.baseDays;
-    document.getElementById("pkg-full-price").textContent = formatRub(q.fullPrice);
-    document.getElementById("pkg-full-days").textContent = q.fullDays;
+    document.getElementById("kp-kicker").textContent = client ? "Расчёт для: " + client : "Предварительный расчёт";
+    document.getElementById("kp-title").textContent = q.typeName + " · " + q.scaleLabel;
+    document.getElementById("kp-base-price").textContent = formatRub(q.basePrice);
+    document.getElementById("kp-base-days").textContent = q.baseDays;
+    document.getElementById("kp-full-price").textContent = formatRub(q.fullPrice);
+    document.getElementById("kp-full-days").textContent = q.fullDays;
 
-    var details = document.getElementById("kp-details");
-    details.innerHTML = "";
-    var baseRow = document.createElement("div");
-    baseRow.className = "kp-row";
-    baseRow.innerHTML = '<span>Основа (' + q.typeName + ')</span><span class="kp-row-val">' + formatRub(q.corePrice) + '</span>';
-    details.appendChild(baseRow);
-
-    q.selectedAddons.forEach(function (a) {
-      var row = document.createElement("div");
-      row.className = "kp-row";
-      row.innerHTML = '<span>' + a.name + '</span><span class="kp-row-val">+' + formatRub(a.price) + (a.monthly ? "/мес" : "") + '</span>';
-      details.appendChild(row);
+    var br = document.getElementById("kp-breakdown");
+    br.innerHTML = '<div class="kp-line"><span>Основа (' + q.typeName + ')</span><span class="kp-val">' + formatRub(q.corePrice) + '</span></div>';
+    q.selected.forEach(function (m) {
+      var d = document.createElement("div");
+      d.className = "kp-line";
+      d.innerHTML = '<span>' + m.name + '</span><span class="kp-val">+' + formatRub(m.price) + (m.monthly ? "/мес" : "") + '</span>';
+      br.appendChild(d);
     });
 
+    serviceSheet.classList.remove("open");
+    serviceSheet.hidden = true;
     backdrop.hidden = false;
-    sheet.hidden = false;
-    sheet.style.transform = "";
+    kpSheet.hidden = false;
     requestAnimationFrame(function () {
       backdrop.classList.add("open");
-      sheet.classList.add("open");
+      kpSheet.classList.add("open");
     });
     haptic("impact");
   }
 
-  function closeSheet() {
-    backdrop.classList.remove("open");
-    sheet.classList.remove("open");
-    sheet.style.transform = "";
-    setTimeout(function () {
-      backdrop.hidden = true;
-      sheet.hidden = true;
-    }, 280);
+  // ==================== NAVIGATION ====================
+  function switchNav(name) {
+    state.nav = name;
+    ["shop", "calc", "works"].forEach(function (n) {
+      var v = document.getElementById("view-" + n);
+      if (v) v.hidden = n !== name;
+    });
+    document.querySelectorAll(".bnav-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-nav") === name);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    haptic("select");
   }
 
-  // Swipe-to-dismiss sheet with velocity
-  (function initSheetDrag() {
-    var handle = document.getElementById("sheet-handle");
-    if (!handle) return;
-    var startY = 0;
-    var currentY = 0;
-    var startTime = 0;
-    var dragging = false;
+  // ==================== SUBTLE SNOWFALL ====================
+  function initSnow() {
+    var canvas = document.getElementById("snow-canvas");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx = canvas.getContext("2d");
+    var w = 0, h = 0;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
 
-    handle.addEventListener("pointerdown", function (e) {
-      dragging = true;
-      startY = e.clientY;
-      currentY = 0;
-      startTime = Date.now();
-      handle.setPointerCapture(e.pointerId);
-      sheet.style.transition = "none";
+    var flakes = Array.from({ length: 22 }, function () {
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1 + Math.random() * 1.8,
+        vy: 0.35 + Math.random() * 0.55,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: 0.2 + Math.random() * 0.45
+      };
     });
 
-    handle.addEventListener("pointermove", function (e) {
-      if (!dragging) return;
-      var dy = e.clientY - startY;
-      if (dy < 0) {
-        // Rubber-band resistance upward
-        currentY = dy * 0.18;
-      } else {
-        currentY = dy;
-      }
-      sheet.style.transform = "translateY(" + currentY + "px)";
-    });
-
-    function endDrag() {
-      if (!dragging) return;
-      dragging = false;
-      sheet.style.transition = "";
-      var elapsed = Math.max(1, Date.now() - startTime);
-      var velocity = currentY / elapsed;
-      if (currentY > 90 || velocity > 0.35) {
-        closeSheet();
-      } else {
-        sheet.style.transform = "";
-      }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      flakes.forEach(function (f) {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+        if (f.x < 0) f.x = w;
+        if (f.x > w) f.x = 0;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 240, 224, " + f.a + ")";
+        ctx.fill();
+      });
+      requestAnimationFrame(frame);
     }
-
-    handle.addEventListener("pointerup", endDrag);
-    handle.addEventListener("pointercancel", endDrag);
-  })();
-
-  // External links helper
-  function openExternalUrl(url) {
-    haptic("select");
-    if (tg && typeof tg.openLink === "function") {
-      tg.openLink(url);
-    } else {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+    requestAnimationFrame(frame);
   }
 
-  function openTelegramContact(prefillText) {
-    haptic("select");
-    if (CONFIG.telegramUsername) {
-      var url = "https://t.me/" + CONFIG.telegramUsername;
-      if (prefillText) url += "?text=" + encodeURIComponent(prefillText);
-      if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    } else {
-      copyText(prefillText || "Привет, Саша! Хочу обсудить проект.", "Текст скопирован — вставьте в чат");
-    }
-  }
+  // ==================== BINDINGS ====================
+  document.querySelectorAll(".bnav-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { switchNav(btn.getAttribute("data-nav")); });
+  });
 
-  // Event bindings
-  document.querySelectorAll(".segmented-btn").forEach(function (btn) {
+  document.querySelectorAll(".hero-tab").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      switchTab(btn.getAttribute("data-tab"));
-    });
-  });
-
-  document.querySelectorAll(".type-card").forEach(function (card) {
-    card.addEventListener("click", function () {
-      state.type = card.getAttribute("data-type");
-      syncControlsToState();
-      renderSummary();
+      renderHero(parseInt(btn.getAttribute("data-hero"), 10));
       haptic("select");
     });
   });
 
-  document.querySelectorAll(".scale-pill").forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      state.scale = pill.getAttribute("data-scale");
-      syncControlsToState();
-      renderSummary();
+  document.getElementById("hero-cta").addEventListener("click", function () {
+    var slide = HERO_SLIDES[state.heroIdx];
+    var found = SERVICES.find(function (s) { return s.id === slide.id; }) || SERVICES[0];
+    openServiceSheet(found);
+  });
+
+  document.querySelectorAll(".cat-item").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.cat = btn.getAttribute("data-cat");
+      document.querySelectorAll(".cat-item").forEach(function (c) {
+        c.classList.toggle("active", c === btn);
+      });
+      renderShopGrid();
       haptic("select");
     });
   });
 
-  document.querySelectorAll("[data-addon]").forEach(function (cb) {
-    cb.addEventListener("change", function () {
-      state.addons[cb.getAttribute("data-addon")] = cb.checked;
-      renderSummary();
+  document.querySelectorAll(".ct-pill").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.calcType = btn.getAttribute("data-type");
+      renderCalculator();
+      haptic("select");
+    });
+  });
+
+  document.getElementById("scale-slider").addEventListener("input", function (e) {
+    state.scaleIdx = parseInt(e.target.value, 10);
+    renderCalculator();
+    haptic("select");
+  });
+
+  document.querySelectorAll(".s-chip").forEach(function (btn, idx) {
+    btn.addEventListener("click", function () {
+      state.scaleIdx = idx;
+      renderCalculator();
       haptic("select");
     });
   });
@@ -489,83 +639,97 @@
     state.clientName = e.target.value;
   });
 
-  document.getElementById("open-sheet-btn").addEventListener("click", function () {
-    openSheet(true);
+  document.getElementById("open-kp-btn").addEventListener("click", function () { openKpSheet(true); });
+
+  document.getElementById("sd-to-calc").addEventListener("click", function () {
+    if (state.activeService) {
+      state.calcType = state.activeService.calcType;
+      state.scaleIdx = state.activeTariffIdx;
+      renderCalculator();
+    }
+    closeAllSheets();
+    switchNav("calc");
   });
 
-  document.getElementById("close-sheet-btn").addEventListener("click", closeSheet);
-  backdrop.addEventListener("click", closeSheet);
+  document.getElementById("sd-get-kp").addEventListener("click", function () {
+    if (state.activeService) {
+      state.calcType = state.activeService.calcType;
+      state.scaleIdx = state.activeTariffIdx;
+      renderCalculator();
+    }
+    openKpSheet(true);
+  });
+
+  document.querySelectorAll("[data-close-sheets]").forEach(function (b) {
+    b.addEventListener("click", closeAllSheets);
+  });
+  backdrop.addEventListener("click", closeAllSheets);
 
   document.getElementById("copy-kp-btn").addEventListener("click", function () {
-    var text = buildKpText(computeQuote());
-    copyText(text, "Смета скопирована");
+    copyText(buildKpText(computeQuote()), "Смета скопирована");
   });
 
   document.getElementById("share-tg-btn").addEventListener("click", function () {
-    var text = buildKpText(computeQuote());
-    var shareUrl = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(text);
+    var txt = buildKpText(computeQuote());
+    var url = "https://t.me/share/url?url=" + encodeURIComponent(" ") + "&text=" + encodeURIComponent(txt);
     haptic("success");
-    if (tg && typeof tg.openTelegramLink === "function") {
-      tg.openTelegramLink(shareUrl);
-    } else {
-      window.open(shareUrl, "_blank", "noopener,noreferrer");
-    }
+    if (tg && typeof tg.openTelegramLink === "function") tg.openTelegramLink(url);
+    else window.open(url, "_blank", "noopener,noreferrer");
   });
 
   document.getElementById("clear-history").addEventListener("click", function () {
     try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
     renderHistory();
-    haptic("select");
+  });
+
+  document.querySelectorAll(".subtab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-sub");
+      document.querySelectorAll(".subtab").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      document.getElementById("sub-portfolio").hidden = target !== "portfolio";
+      document.getElementById("sub-process").hidden = target !== "process";
+      haptic("select");
+    });
   });
 
   document.querySelectorAll("[data-open-url]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openExternal(btn.getAttribute("data-open-url")); });
+  });
+
+  document.querySelectorAll("[data-go-calc]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      openExternalUrl(btn.getAttribute("data-open-url"));
+      state.calcType = btn.getAttribute("data-go-calc");
+      renderCalculator();
+      switchNav("calc");
     });
   });
 
-  document.querySelectorAll("[data-preset]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      state.type = btn.getAttribute("data-preset");
-      syncControlsToState();
-      renderSummary();
-      switchTab("calc");
-    });
+  document.getElementById("top-chat-btn").addEventListener("click", function () {
+    openChat("Привет, Саша! Пишу из твоего Mini App, хочу обсудить проект.");
   });
 
-  document.getElementById("ask-kp-example").addEventListener("click", function () {
-    openTelegramContact("Привет, Саша! Пришли, пожалуйста, пример дизайнерского PDF-КП для B2B.");
+  document.getElementById("process-chat-btn").addEventListener("click", function () {
+    openChat("Привет, Саша! Хочу обсудить задачу на 10-минутном созвоне.");
   });
 
-  document.getElementById("contact-tg-btn").addEventListener("click", function () {
-    openTelegramContact("Привет, Саша! Хочу обсудить сайт / бота на 10-минутном созвоне.");
-  });
-
-  document.getElementById("theme-toggle").addEventListener("click", function () {
-    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
-    haptic("select");
+  document.getElementById("ask-kp-btn").addEventListener("click", function () {
+    openChat("Привет, Саша! Пришли, пожалуйста, пример дизайнерского PDF-КП.");
   });
 
   // Boot
   initTelegram();
-  syncControlsToState();
-  renderSummary();
+  renderHero(0);
+  renderShopGrid();
+  renderCalculator();
   renderHistory();
+  initSnow();
 
-  // Support optional URL params (?tab=works|process, ?theme=dark, ?sheet=1)
+  // Optional URL params for preview (?nav=calc|works, ?detail=site, ?kp=1)
   try {
-    var params = new URLSearchParams(window.location.search);
-    var pTheme = params.get("theme");
-    if (pTheme === "dark" || pTheme === "light") {
-      document.documentElement.setAttribute("data-theme", pTheme);
-    }
-    var pTab = params.get("tab");
-    if (pTab && tabsOrder.indexOf(pTab) !== -1) {
-      switchTab(pTab);
-    }
-    if (params.get("sheet") === "1") {
-      openSheet(false);
-    }
+    var p = new URLSearchParams(window.location.search);
+    var pNav = p.get("nav");
+    if (pNav === "shop" || pNav === "calc" || pNav === "works") switchNav(pNav);
+    if (p.get("detail") === "site") openServiceSheet(SERVICES[0]);
+    if (p.get("kp") === "1") openKpSheet(false);
   } catch (e) {}
 })();

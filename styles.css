@@ -2,7 +2,6 @@
   --bg: #0C0D12;
   --card: #14151C;
   --card-2: #1B1D27;
-  --card-hover: #212432;
   --ink: #FFFFFF;
   --ink-2: #A6ABB8;
   --ink-3: #707585;
@@ -65,7 +64,7 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-  background: rgba(12, 13, 18, 0.84);
+  background: rgba(12, 13, 18, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
@@ -122,24 +121,15 @@ html, body {
   margin-top: 2px;
 }
 
-.chat-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
+.top-badge {
+  padding: 6px 11px;
   border-radius: 999px;
   background: var(--card-2);
-  border: 1px solid var(--border-2);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 13.5px;
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 11.5px;
   font-weight: 600;
-  cursor: pointer;
-  transition: transform 130ms var(--ease-out), border-color 150ms ease;
-}
-
-.chat-pill:active {
-  transform: scale(0.95);
+  white-space: nowrap;
 }
 
 .main {
@@ -174,9 +164,9 @@ html, body {
   color: var(--ink);
   border: 1px solid var(--border-2);
   border-radius: 14px;
-  padding: 12px 16px;
+  padding: 12px 14px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: transform 130ms var(--ease-out), border-color 150ms ease;
@@ -191,9 +181,44 @@ html, body {
 }
 
 .sm-btn {
-  padding: 10px 14px;
-  font-size: 13.5px;
+  padding: 10px 12px;
+  font-size: 13px;
   border-radius: 12px;
+}
+
+/* SECTION HEADS */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 2px 12px;
+}
+
+.first-head {
+  margin-top: 2px;
+}
+
+.sec-title {
+  font-family: "Unbounded", "Golos Text", sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sec-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  border: 1px solid rgba(255, 120, 56, 0.35);
+  color: var(--orange);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sec-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
 }
 
 /* ==================== TAB 1: HERO & SHOP ==================== */
@@ -202,13 +227,12 @@ html, body {
   border: 1px solid var(--border);
   border-radius: 22px;
   overflow: hidden;
-  margin-bottom: 16px;
 }
 
 .hero-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9.4;
+  aspect-ratio: 16 / 9.2;
   background: #11121A;
   overflow: hidden;
 }
@@ -218,7 +242,6 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: opacity 220ms ease;
 }
 
 .hero-fade {
@@ -237,7 +260,7 @@ html, body {
   gap: 7px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(16, 48, 34, 0.86);
+  background: rgba(16, 48, 34, 0.88);
   border: 1px solid rgba(34, 197, 94, 0.45);
   color: #86EFAC;
   font-size: 11.5px;
@@ -278,7 +301,7 @@ html, body {
 
 .hero-title {
   font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -286,7 +309,7 @@ html, body {
 
 .hero-price {
   font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--orange);
   font-variant-numeric: tabular-nums;
@@ -299,7 +322,7 @@ html, body {
 }
 
 .hero-cta {
-  padding: 11px 16px;
+  padding: 11px 15px;
   border-radius: 999px;
   font-size: 13.5px;
   white-space: nowrap;
@@ -327,7 +350,6 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .hero-tab.active {
@@ -335,22 +357,9 @@ html, body {
   border-color: var(--border-2);
 }
 
-.ht-name {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.ht-price {
-  font-size: 11px;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-tab.active .ht-price {
-  color: var(--orange);
-  font-weight: 600;
-}
+.ht-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+.ht-price { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.hero-tab.active .ht-price { color: var(--orange); font-weight: 600; }
 
 .ht-bar {
   position: absolute;
@@ -366,97 +375,7 @@ html, body {
   background: linear-gradient(90deg, var(--orange), var(--green));
 }
 
-/* CATEGORY ICONS ROW */
-.cat-strip {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 2px 2px 14px;
-  scrollbar-width: none;
-}
-
-.cat-strip::-webkit-scrollbar {
-  display: none;
-}
-
-.cat-item {
-  background: transparent;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 130ms var(--ease-out);
-}
-
-.cat-item:active {
-  transform: scale(0.94);
-}
-
-.cat-box {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 14px;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.cat-item.active .cat-box {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: #111216;
-  box-shadow: 0 6px 20px var(--orange-glow);
-}
-
-.cat-item.active .cat-box svg {
-  stroke: #111216;
-}
-
-.cat-label {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.cat-item.active .cat-label {
-  color: var(--orange);
-}
-
-/* SECTION HEAD */
-.sec-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 4px 2px 12px;
-}
-
-.sec-title {
-  font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.sec-pill {
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--orange-soft);
-  border: 1px solid rgba(255, 120, 56, 0.35);
-  color: var(--orange);
-  font-size: 11.5px;
-  font-weight: 700;
-}
-
-/* 2x2 PRODUCT GRID (Lachuga style) */
+/* 2x3 PRODUCT GRID */
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -500,7 +419,7 @@ html, body {
   left: 8px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(12, 13, 18, 0.8);
+  background: rgba(12, 13, 18, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
   font-size: 10.5px;
@@ -540,7 +459,7 @@ html, body {
 
 .prod-price {
   font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -568,7 +487,7 @@ html, body {
   flex-shrink: 0;
 }
 
-/* ==================== TAB 2: CALCULATOR (Lachuga API style) ==================== */
+/* ==================== TAB 2: CALCULATOR ==================== */
 .calc-hero {
   background: var(--card);
   border: 1px solid var(--border);
@@ -580,7 +499,7 @@ html, body {
 .calc-hero-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 8.8;
   overflow: hidden;
 }
 
@@ -601,7 +520,7 @@ html, body {
   display: inline-block;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(12, 13, 18, 0.78);
+  background: rgba(12, 13, 18, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 11.5px;
   font-weight: 600;
@@ -630,22 +549,24 @@ html, body {
 }
 
 .calc-type-pills {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 10px;
 }
 
 .ct-pill {
+  flex: 1 1 auto;
   background: var(--card-2);
   border: 1px solid var(--border);
   color: var(--ink-2);
   border-radius: 999px;
-  padding: 9px 6px;
+  padding: 9px 11px;
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 160ms ease, color 160ms ease, transform 120ms var(--ease-out);
 }
 
@@ -762,11 +683,7 @@ html, body {
   margin-bottom: 14px;
 }
 
-.total-label {
-  font-size: 12.5px;
-  color: var(--ink-2);
-  margin-bottom: 4px;
-}
+.total-label { font-size: 12.5px; color: var(--ink-2); margin-bottom: 4px; }
 
 .total-price {
   font-family: "Unbounded", "Golos Text", sans-serif;
@@ -777,9 +694,7 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-.total-right {
-  text-align: right;
-}
+.total-right { text-align: right; }
 
 .days-badge {
   display: inline-block;
@@ -793,14 +708,8 @@ html, body {
   margin-bottom: 4px;
 }
 
-.total-hint {
-  font-size: 11.5px;
-  color: var(--ink-3);
-}
-
-.client-field {
-  margin-bottom: 12px;
-}
+.total-hint { font-size: 11.5px; color: var(--ink-3); }
+.client-field { margin-bottom: 12px; }
 
 .dark-input {
   width: 100%;
@@ -814,13 +723,8 @@ html, body {
   outline: none;
 }
 
-.dark-input:focus {
-  border-color: var(--orange);
-}
-
-.dark-input::placeholder {
-  color: var(--ink-3);
-}
+.dark-input:focus { border-color: var(--orange); }
+.dark-input::placeholder { color: var(--ink-3); }
 
 .panel-foot-note {
   font-size: 12px;
@@ -836,13 +740,8 @@ html, body {
   color: var(--ink);
 }
 
-.panel-sub-sm {
-  font-size: 12.5px;
-  color: var(--ink-2);
-  margin-top: 3px;
-}
+.panel-sub-sm { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
 
-/* Lachuga-style Check Rows */
 .module-list {
   display: flex;
   flex-direction: column;
@@ -863,9 +762,7 @@ html, body {
   transition: border-color 160ms ease, background-color 160ms ease, transform 120ms var(--ease-out);
 }
 
-.mod-row:active {
-  transform: scale(0.98);
-}
+.mod-row:active { transform: scale(0.98); }
 
 .mod-row.on {
   border-color: rgba(255, 120, 56, 0.55);
@@ -892,34 +789,11 @@ html, body {
   color: #111216;
 }
 
-.mod-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.mod-name {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.mod-sub {
-  font-size: 12px;
-  color: var(--ink-3);
-  margin-top: 1px;
-}
-
-.mod-price {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.mod-row.on .mod-price {
-  color: var(--orange);
-}
+.mod-info { flex: 1; min-width: 0; }
+.mod-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.mod-sub { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
+.mod-price { font-size: 13px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mod-row.on .mod-price { color: var(--orange); }
 
 .ghost-link {
   border: none;
@@ -931,11 +805,7 @@ html, body {
   cursor: pointer;
 }
 
-.history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.history-list { display: flex; flex-direction: column; gap: 8px; }
 
 .hist-item {
   width: 100%;
@@ -955,78 +825,41 @@ html, body {
 .hist-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
 .hist-price { font-size: 13.5px; font-weight: 700; color: var(--orange); white-space: nowrap; }
 
-/* ==================== TAB 3: WORKS & PROFILE ==================== */
-.profile-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.profile-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.profile-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  object-fit: cover;
-  border: 2px solid var(--orange);
-}
-
-.profile-name {
-  font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.profile-meta {
-  font-size: 12.5px;
-  color: var(--ink-2);
-  margin-top: 2px;
-}
-
-.ticket-badge {
-  background: #F6E6D0;
-  color: #161518;
-  border-radius: 14px;
-  padding: 8px 13px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
-}
-
-.tb-kicker { font-size: 10.5px; font-weight: 600; opacity: 0.72; }
-.tb-val { font-family: "Unbounded", sans-serif; font-size: 13px; font-weight: 700; }
-
-.subtabs {
-  display: flex;
+/* ==================== TAB 3: WORKS & PROMINENT SWITCHER ==================== */
+.works-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 14px;
+  padding: 5px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--border-2);
+  margin-bottom: 16px;
 }
 
-.subtab {
-  background: var(--card);
-  border: 1px solid var(--border);
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 10px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--ink-2);
-  border-radius: 999px;
-  padding: 9px 15px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms var(--ease-out);
 }
 
-.subtab.active {
-  background: #F6E6D0;
-  border-color: #F6E6D0;
-  color: #14151C;
+.ws-btn:active { transform: scale(0.97); }
+
+.ws-btn.active {
+  background: var(--orange);
+  color: #111216;
+  box-shadow: 0 6px 20px var(--orange-glow);
 }
 
 .works-stack {
@@ -1068,7 +901,7 @@ html, body {
   left: 10px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(12, 13, 18, 0.82);
+  background: rgba(12, 13, 18, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
   font-size: 11px;
@@ -1076,9 +909,7 @@ html, body {
   backdrop-filter: blur(6px);
 }
 
-.work-body {
-  padding: 14px 15px 15px;
-}
+.work-body { padding: 14px 15px 15px; }
 
 .work-title {
   font-family: "Unbounded", "Golos Text", sans-serif;
@@ -1088,19 +919,15 @@ html, body {
   margin-bottom: 6px;
 }
 
-.work-desc {
-  font-size: 13px;
-  color: var(--ink-2);
-  margin-bottom: 13px;
-}
+.work-desc { font-size: 13px; color: var(--ink-2); margin-bottom: 13px; }
 
 .work-btns {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-/* ==================== BOTTOM FLOATING NAV (Lachuga style) ==================== */
+/* ==================== BOTTOM FLOATING NAV ==================== */
 .bottom-nav {
   position: fixed;
   left: 12px;
@@ -1136,7 +963,6 @@ html, body {
   align-items: center;
   gap: 4px;
   cursor: pointer;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
 }
 
 .bnav-btn.active {
@@ -1165,9 +991,7 @@ html, body {
   transition: opacity 220ms ease;
 }
 
-.backdrop.open {
-  opacity: 1;
-}
+.backdrop.open { opacity: 1; }
 
 .sheet {
   position: fixed;
@@ -1187,15 +1011,12 @@ html, body {
   transition: transform 300ms var(--ease-drawer);
 }
 
-.sheet.open {
-  transform: translateY(0);
-}
+.sheet.open { transform: translateY(0); }
 
 .sheet-drag {
   padding: 10px 0 6px;
   display: flex;
   justify-content: center;
-  touch-action: none;
 }
 
 .sheet-bar {
@@ -1219,12 +1040,7 @@ html, body {
   margin-bottom: 14px;
 }
 
-.sheet-hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.sheet-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .sheet-tag {
   position: absolute;
@@ -1254,23 +1070,17 @@ html, body {
   cursor: pointer;
 }
 
-.sheet-close.static {
-  position: static;
-}
+.sheet-close.static { position: static; }
 
 .sheet-h {
   font-family: "Unbounded", "Golos Text", sans-serif;
-  font-size: 18px;
+  font-size: 17.5px;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 6px;
 }
 
-.sheet-p {
-  font-size: 13.5px;
-  color: var(--ink-2);
-  margin-bottom: 14px;
-}
+.sheet-p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 14px; }
 
 .sheet-sec-label {
   font-size: 11px;
@@ -1333,9 +1143,9 @@ html, body {
   font-weight: 700;
 }
 
-.buy-actions {
-  display: grid;
-  grid-template-columns: 0.85fr 1.25fr;
+.buy-actions-stack {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
@@ -1353,18 +1163,8 @@ html, body {
   padding: 12px;
 }
 
-.spec-kicker {
-  font-size: 11.5px;
-  color: var(--ink-3);
-  margin-bottom: 4px;
-}
-
-.spec-val {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.35;
-}
+.spec-kicker { font-size: 11.5px; color: var(--ink-3); margin-bottom: 4px; }
+.spec-val { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
 
 /* KP Sheet */
 .kp-head {
@@ -1442,6 +1242,12 @@ html, body {
 .kp-btns {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.kp-sub-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 

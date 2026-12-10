@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Калькулятор проекта · Саша · IT для бизнеса</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">С</div>
+          <div class="brand-copy">
+            <div class="brand-name">Саша · IT для бизнеса</div>
+            <div class="brand-meta">Екатеринбург · ИП · договор</div>
+          </div>
+        </div>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Сменить тему">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Segmented Navigation -->
+      <div class="segmented" role="tablist" aria-label="Разделы приложения">
+        <div class="segmented-thumb" id="nav-thumb" aria-hidden="true"></div>
+        <button class="segmented-btn active" type="button" role="tab" aria-selected="true" data-tab="calc">Калькулятор</button>
+        <button class="segmented-btn" type="button" role="tab" aria-selected="false" data-tab="works">Работы</button>
+        <button class="segmented-btn" type="button" role="tab" aria-selected="false" data-tab="process">Условия</button>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="views">
+      <!-- VIEW 1: CALCULATOR -->
+      <section class="view active" id="view-calc" role="tabpanel">
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title">1. Что нужно сделать</h2>
+            <span class="block-hint">Выберите тип</span>
+          </div>
+          <div class="type-grid" id="type-grid">
+            <button class="type-card active" type="button" data-type="site">
+              <div class="type-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                  <path d="M3 9h18M8 14h4M8 17h8"></path>
+                </svg>
+              </div>
+              <div class="type-name">Сайт / Лендинг</div>
+              <div class="type-price">от 15 000 ₽</div>
+            </button>
+
+            <button class="type-card" type="button" data-type="bot">
+              <div class="type-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 8V4H8"></path>
+                  <rect width="16" height="12" x="4" y="8" rx="3"></rect>
+                  <path d="M2 14h2M20 14h2M9 13v2M15 13v2"></path>
+                </svg>
+              </div>
+              <div class="type-name">Telegram-бот</div>
+              <div class="type-price">от 12 000 ₽</div>
+            </button>
+
+            <button class="type-card" type="button" data-type="tma">
+              <div class="type-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="12" height="20" x="6" y="2" rx="3"></rect>
+                  <path d="M10 18h4"></path>
+                </svg>
+              </div>
+              <div class="type-name">Mini App в TG</div>
+              <div class="type-price">от 22 000 ₽</div>
+            </button>
+
+            <button class="type-card" type="button" data-type="tool">
+              <div class="type-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6M8 13h8M8 17h5"></path>
+                </svg>
+              </div>
+              <div class="type-name">Генератор КП / CRM</div>
+              <div class="type-price">от 25 000 ₽</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title">2. Масштаб задачи</h2>
+            <span class="block-hint" id="scale-desc">Готовый продукт под ключ</span>
+          </div>
+          <div class="scale-row" id="scale-row">
+            <button class="scale-pill" type="button" data-scale="mvp">
+              <span class="scale-label">Пилот</span>
+              <span class="scale-sub">Быстрый старт</span>
+            </button>
+            <button class="scale-pill active" type="button" data-scale="std">
+              <span class="scale-label">Стандарт</span>
+              <span class="scale-sub">Оптимально</span>
+            </button>
+            <button class="scale-pill" type="button" data-scale="pro">
+              <span class="scale-label">Максимум</span>
+              <span class="scale-sub">С запасом</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title">3. Полезные модули</h2>
+            <span class="block-hint">Нажмите, чтобы добавить</span>
+          </div>
+          <div class="list-card" id="addons-list">
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Калькулятор цены или квиз</div>
+                <div class="toggle-sub">+5 000 ₽ · +1 день</div>
+              </div>
+              <input type="checkbox" class="ios-switch" data-addon="calc" checked>
+            </label>
+
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Заявки сразу в Telegram</div>
+                <div class="toggle-sub">+3 000 ₽ · без задержек</div>
+              </div>
+              <input type="checkbox" class="ios-switch" data-addon="tglead" checked>
+            </label>
+
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Интеграция с CRM / Таблицей</div>
+                <div class="toggle-sub">+6 000 ₽ · +1 день</div>
+              </div>
+              <input type="checkbox" class="ios-switch" data-addon="crm">
+            </label>
+
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Онлайн-оплата (ЮKassa / СБП)</div>
+                <div class="toggle-sub">+6 000 ₽ · +1 день</div>
+              </div>
+              <input type="checkbox" class="ios-switch" data-addon="pay">
+            </label>
+
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Запуск на TimeWeb + домен</div>
+                <div class="toggle-sub">+3 000 ₽ · настройка под ключ</div>
+              </div>
+              <input type="checkbox" class="ios-switch" data-addon="host">
+            </label>
+
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <div class="toggle-title">Поддержка 1 месяц после сдачи</div>
+                <div class="toggle-sub">+7 000 ₽/мес · правки и присмотр</div>
+              </div>
+              <input type="checkbox" class="ios-switch" data-addon="support">
+            </label>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title">4. Для кого расчёт</h2>
+            <span class="block-hint">Необязательно</span>
+          </div>
+          <div class="input-card">
+            <input type="text" id="client-name" class="text-input" placeholder="Например: Стоматология Дент или Иван" maxlength="60" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Saved History -->
+        <div class="block" id="history-block" hidden>
+          <div class="block-head">
+            <h2 class="block-title">Последние расчёты</h2>
+            <button class="text-btn" type="button" id="clear-history">Очистить</button>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: WORKS -->
+      <section class="view" id="view-works" role="tabpanel" hidden>
+        <div class="note-banner">
+          <div class="note-title">Это приложение — тоже живой пример</div>
+          <p>Так выглядит Telegram Mini App на чистом коде: открывается за секунду внутри мессенджера без скачивания. Могу собрать такой калькулятор, каталог или мини-CRM под ваш бизнес за 4–6 дней.</p>
+        </div>
+
+        <div class="works-list">
+          <article class="work-card">
+            <div class="work-preview preview-dental">
+              <span class="work-tag">9 страниц · 3D · Калькулятор</span>
+              <div class="work-preview-title">Стоматология «Миллиметр»</div>
+            </div>
+            <div class="work-body">
+              <p class="work-desc">Многостраничный сайт клиники: услуги, врачи, цены, слайдер «было/стало», 3D-сборка импланта при прокрутке и калькулятор стоимости зуба под ключ.</p>
+              <div class="work-actions">
+                <button class="btn-secondary" type="button" data-open-url="https://demosite.gitverse.site/house-rental-pilot/dental/">Открыть сайт</button>
+                <button class="btn-ghost-sm" type="button" data-preset="site">Посчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-preview preview-lume">
+              <span class="work-tag">Лендинг · 3D · Онлайн-запись</span>
+              <div class="work-preview-title">Салон красоты LUMÉ</div>
+            </div>
+            <div class="work-body">
+              <p class="work-desc">Конверсионный лендинг салона: прайс с пакетами услуг, работы мастеров, отзывы и быстрая запись с телефона с выбором услуги, дня и времени.</p>
+              <div class="work-actions">
+                <button class="btn-secondary" type="button" data-open-url="https://demosite.gitverse.site/house-rental-pilot/lume/">Открыть сайт</button>
+                <button class="btn-ghost-sm" type="button" data-preset="site">Посчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-preview preview-bor">
+              <span class="work-tag">Календарь цен · Заявка в TG</span>
+              <div class="work-preview-title">База отдыха «Туманный Бор»</div>
+            </div>
+            <div class="work-body">
+              <p class="work-desc">Сайт загородных домов: подбор ближайших свободных выходных в один клик, календарь с ценой каждой ночи, расчёт допов (баня, чан) и мгновенная заявка в Telegram.</p>
+              <div class="work-actions">
+                <button class="btn-secondary" type="button" data-open-url="https://demosite.gitverse.site/house-rental-pilot/">Открыть сайт</button>
+                <button class="btn-ghost-sm" type="button" data-preset="site">Посчитать похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-preview preview-kp">
+              <span class="work-tag">B2B · Автоматизация · PDF A4</span>
+              <div class="work-preview-title">Генератор дизайнерских КП</div>
+            </div>
+            <div class="work-body">
+              <p class="work-desc">Коммерческий инструмент для клининга и B2B-компаний: собирает дизайнерское КП A4 на 9–10 листов без ручной вёрстки в Word. По таким КП уже считают контракты от 700 тыс. ₽.</p>
+              <div class="work-actions">
+                <button class="btn-secondary" type="button" data-preset="tool">Посчитать для себя</button>
+                <button class="btn-ghost-sm" type="button" id="ask-kp-example">Запросить PDF</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PROCESS -->
+      <section class="view" id="view-process" role="tabpanel" hidden>
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title">Как проходит работа</h2>
+            <span class="block-hint">Без лишней бюрократии</span>
+          </div>
+          <div class="steps-card">
+            <div class="step-row">
+              <div class="step-badge">1</div>
+              <div>
+                <div class="step-title">Созвон на 10 минут</div>
+                <div class="step-desc">Вам не нужно писать длинное ТЗ. Я задаю 5 вопросов по задаче, сам фиксирую структуру и сразу называю точную цену и срок.</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-badge">2</div>
+              <div>
+                <div class="step-title">Договор ИП и старт 50/50</div>
+                <div class="step-desc">Работаю официально как ИП в Екатеринбурге. Оплата по счёту или карте: 50% перед стартом, 50% после приёмки готового результата.</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-badge">3</div>
+              <div>
+                <div class="step-title">Первый рабочий экран за 24–48 часов</div>
+                <div class="step-desc">Не пропадаю на недели — уже через 1–2 дня присылаю живую ссылку, которую можно открыть с телефона и потыкать.</div>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-badge">4</div>
+              <div>
+                <div class="step-title">Запуск на TimeWeb и гарантия 30 дней</div>
+                <div class="step-desc">Настраиваю домен, хостинг и уведомления в Telegram. После сдачи 30 дней бесплатно исправляю любые технические ошибки.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2 class="block-title">Связаться напрямую</h2>
+          </div>
+          <div class="contact-card">
+            <div class="contact-meta">Екатеринбург · возможна живая встреча или созвон сегодня</div>
+            <button class="btn-primary full-width" type="button" id="contact-tg-btn">Написать Саше в Telegram</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Translucent Bottom Dock (Visible on Calc tab) -->
+    <footer class="dock" id="calc-dock">
+      <div class="dock-inner">
+        <div class="dock-summary">
+          <div class="dock-price" id="dock-price">23 000 ₽</div>
+          <div class="dock-meta" id="dock-meta">4–5 дней · ИП · договор</div>
+        </div>
+        <button class="btn-primary" type="button" id="open-sheet-btn">Собрать КП</button>
+      </div>
+    </footer>
+
+    <!-- Bottom Sheet: Generated Mini-KP -->
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+    <section class="sheet" id="kp-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-handle-area" id="sheet-handle">
+        <div class="sheet-handle"></div>
+      </div>
+
+      <div class="sheet-content">
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-kicker" id="sheet-kicker">Предварительный расчёт</div>
+            <h3 class="sheet-title" id="sheet-title">Сайт / Лендинг</h3>
+          </div>
+          <button class="close-btn" type="button" id="close-sheet-btn" aria-label="Закрыть">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pkg-grid">
+          <div class="pkg-card">
+            <div class="pkg-label">Вариант 1 · Базовый</div>
+            <div class="pkg-price" id="pkg-base-price">18 000 ₽</div>
+            <div class="pkg-days" id="pkg-base-days">3–4 дня</div>
+            <div class="pkg-note">Основной функционал без доп. опций — быстрый запуск</div>
+          </div>
+
+          <div class="pkg-card pkg-featured">
+            <div class="pkg-label">Вариант 2 · Полный</div>
+            <div class="pkg-price" id="pkg-full-price">23 000 ₽</div>
+            <div class="pkg-days" id="pkg-full-days">4–5 дней</div>
+            <div class="pkg-note">Выбранная сборка + 30 дней гарантии на ошибки</div>
+          </div>
+        </div>
+
+        <div class="kp-details" id="kp-details"></div>
+
+        <div class="sheet-terms">
+          Официально по договору ИП · оплата 50/50 · первый рабочий экран за 24–48 часов
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn-primary full-width" type="button" id="share-tg-btn">Отправить расчёт в Telegram</button>
+          <button class="btn-secondary full-width" type="button" id="copy-kp-btn">Скопировать текст сметы</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

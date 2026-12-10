@@ -53,9 +53,9 @@
               <div class="hero-copy">
                 <div class="hero-title-line">
                   <span class="hero-title" id="hero-title">Одностраничный сайт</span>
-                  <span class="hero-price" id="hero-price">от 12 000 ₽</span>
+                  <span class="hero-price" id="hero-price">от 7 000 ₽</span>
                 </div>
-                <p class="hero-desc" id="hero-desc">Быстрый лендинг с калькулятором и заявками в Telegram за 3–4 дня</p>
+                <p class="hero-desc" id="hero-desc">6–8 блоков, мобильная версия и заявки в Telegram за 3–4 дня</p>
               </div>
               <button class="btn-orange hero-cta" type="button" id="hero-cta">Выбрать →</button>
             </div>
@@ -63,17 +63,17 @@
             <div class="hero-tabs" id="hero-tabs">
               <button class="hero-tab active" type="button" data-hero="0">
                 <span class="ht-name">Лендинг</span>
-                <span class="ht-price">от 12 000 ₽</span>
+                <span class="ht-price">от 7 000 ₽</span>
                 <span class="ht-bar"></span>
               </button>
               <button class="hero-tab" type="button" data-hero="1">
                 <span class="ht-name">Многостр.</span>
-                <span class="ht-price">от 20 000 ₽</span>
+                <span class="ht-price">от 15 000 ₽</span>
                 <span class="ht-bar"></span>
               </button>
               <button class="hero-tab" type="button" data-hero="2">
                 <span class="ht-name">Боты · TMA</span>
-                <span class="ht-price">от 12 000 ₽</span>
+                <span class="ht-price">от 9 000 ₽</span>
                 <span class="ht-bar"></span>
               </button>
             </div>
@@ -133,9 +133,14 @@
           </div>
 
           <div class="chip-row" id="scale-chips">
-            <button class="s-chip" type="button" data-scale="mvp">Пилот · быстрый тест</button>
-            <button class="s-chip active" type="button" data-scale="std">Стандарт · под ключ</button>
-            <button class="s-chip" type="button" data-scale="pro">Максимум · расширенный</button>
+            <button class="s-chip" type="button" data-scale="mvp">Пилот</button>
+            <button class="s-chip active" type="button" data-scale="std">Стандарт</button>
+            <button class="s-chip" type="button" data-scale="pro">Максимум</button>
+          </div>
+
+          <div class="scope-box" id="calc-scope-box">
+            <div class="scope-head" id="calc-scope-head">Что входит в Стандарт:</div>
+            <ul class="scope-list" id="calc-scope-list"></ul>
           </div>
         </div>
 
@@ -334,6 +339,11 @@
 
         <div class="sheet-sec-label">ВЫБЕРИТЕ ТАРИФ</div>
         <div class="tariff-row" id="sd-tariffs"></div>
+
+        <div class="scope-box" id="sd-scope-box">
+          <div class="scope-head" id="sd-scope-head">Что входит в этот тариф:</div>
+          <ul class="scope-list" id="sd-scope-list"></ul>
+        </div>
 
         <div class="buy-box">
           <div class="buy-top">

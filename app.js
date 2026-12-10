@@ -6,28 +6,227 @@
     city: "Екатеринбург"
   };
 
+  // Конкретный состав, цены и сроки для каждого типа и каждого масштаба (Пилот / Стандарт / Максимум)
+  var CALC_TYPES = {
+    landing: {
+      name: "Одностраничный сайт",
+      img: "./assets/card-site.jpg",
+      scales: [
+        {
+          label: "Пилот",
+          price: 5000,
+          days: 2,
+          short: "3–4 экрана · быстрый старт",
+          includes: [
+            "3–4 компактных блока (оффер, услуги/цены, контакты)",
+            "Чистая адаптация под телефон и быстрая загрузка",
+            "Кнопка связи в Telegram или WhatsApp"
+          ]
+        },
+        {
+          label: "Стандарт",
+          price: 7000,
+          days: 3,
+          short: "6–8 блоков · готовый лендинг",
+          includes: [
+            "6–8 продающих блоков (оффер, услуги, цены, кейсы, отзывы, FAQ, форма)",
+            "Адаптив под телефон и ПК, чистый код без конструкторов",
+            "Базовая SEO-настройка заголовков и Яндекс Метрика"
+          ]
+        },
+        {
+          label: "Максимум",
+          price: 11000,
+          days: 5,
+          short: "9–12 блоков · анимация и тексты",
+          includes: [
+            "9–12 детальных блоков с проработкой структуры и текстов",
+            "Плавные анимации, интерактивные табы и слайдеры «до/после»",
+            "Оптимизация скорости 95+ и полная аналитика целей"
+          ]
+        }
+      ]
+    },
+    multi: {
+      name: "Многостраничный сайт",
+      img: "./assets/card-site.jpg",
+      scales: [
+        {
+          label: "Пилот",
+          price: 11000,
+          days: 4,
+          short: "3–4 страницы · основа компании",
+          includes: [
+            "3–4 страницы (главная, услуги, о компании, контакты)",
+            "Единый аккуратный дизайн и удобное мобильное меню",
+            "Форма обратной связи и базовая SEO-разметка"
+          ]
+        },
+        {
+          label: "Стандарт",
+          price: 15000,
+          days: 5,
+          short: "6–7 страниц · под услуги и каталог",
+          includes: [
+            "6–7 страниц (главная, отдельные страницы услуг, цены, кейсы, о нас, контакты)",
+            "Чистый быстрый код, адаптация под iPhone и Android",
+            "Структура под SEO-продвижение и Яндекс Директ"
+          ]
+        },
+        {
+          label: "Максимум",
+          price: 22000,
+          days: 7,
+          short: "9–12 страниц · уровень «Миллиметра»",
+          includes: [
+            "9–12 страниц (каталог услуг, карточки специалистов/товаров, кейсы, блог)",
+            "Интерактивные элементы, 3D-блоки или фильтры каталога",
+            "Полная техническая SEO-настройка и Яндекс Метрика"
+          ]
+        }
+      ]
+    },
+    bot: {
+      name: "Telegram-бот",
+      img: "./assets/card-bot.jpg",
+      scales: [
+        {
+          label: "Пилот",
+          price: 6000,
+          days: 2,
+          short: "До 5 шагов · приём заявок",
+          includes: [
+            "Стартовое меню и до 5 шагов диалога с клиентом",
+            "Сбор имени, телефона и сути задачи",
+            "Мгновенная пересылка заявки вам в Telegram"
+          ]
+        },
+        {
+          label: "Стандарт",
+          price: 9000,
+          days: 3,
+          short: "8–12 шагов · квиз или запись",
+          includes: [
+            "8–12 шагов с ветвлением логики, кнопками и ответами на частые вопросы",
+            "Онлайн-запись на услугу или пошаговый опросник клиента",
+            "Уведомления менеджеру и хранение заявок"
+          ]
+        },
+        {
+          label: "Максимум",
+          price: 15000,
+          days: 5,
+          short: "Сложная логика · база и рассылки",
+          includes: [
+            "Неограниченные сценарии, база пользователей и статусы заказов",
+            "Админ-команды для рассылок и выгрузки клиентов",
+            "Гибкая интеграция с внешними сервисами или таблицами"
+          ]
+        }
+      ]
+    },
+    tma: {
+      name: "Telegram Mini App",
+      img: "./assets/card-tma.jpg",
+      scales: [
+        {
+          label: "Пилот",
+          price: 10000,
+          days: 3,
+          short: "1–2 экрана внутри Telegram",
+          includes: [
+            "1–2 экрана (витрина услуг или простой расчёт стоимости)",
+            "Нативный дизайн под Telegram (iOS / Android)",
+            "Переход в личку с готовым текстом заявки"
+          ]
+        },
+        {
+          label: "Стандарт",
+          price: 15000,
+          days: 5,
+          short: "3–4 экрана · как это приложение",
+          includes: [
+            "3–4 экрана (витрина, интерактивный калькулятор/каталог, карточки, условия)",
+            "Шторки, плавные переходы, тактильный отклик на телефоне",
+            "Сохранение истории и отправка готовой заявки в Telegram"
+          ]
+        },
+        {
+          label: "Максимум",
+          price: 24000,
+          days: 7,
+          short: "5+ экранов · база и личный кабинет",
+          includes: [
+            "5+ экранов с полноценным каталогом, корзиной или мини-CRM",
+            "Серверная база данных, профили клиентов и история заказов",
+            "Уведомления через бота и панель управления"
+          ]
+        }
+      ]
+    },
+    tool: {
+      name: "Генератор КП / CRM",
+      img: "./assets/card-kp.jpg",
+      scales: [
+        {
+          label: "Пилот",
+          price: 12000,
+          days: 3,
+          short: "Шаблон КП на 4–5 листов A4",
+          includes: [
+            "Дизайнерский шаблон коммерческого предложения A4 (4–5 листов)",
+            "Простая форма ввода цифр клиента без возни в Word",
+            "Экспорт чистого PDF для отправки заказчику"
+          ]
+        },
+        {
+          label: "Стандарт",
+          price: 18000,
+          days: 5,
+          short: "Генератор КП на 7–10 листов A4",
+          includes: [
+            "Веб-генератор дизайнерских КП под ваш бренд (7–10 листов A4)",
+            "Автоматический расчёт сметы, НДС, пакетов и таблиц",
+            "Выгрузка готового PDF в 1 клик (как в кейсах на 700 тыс. ₽)"
+          ]
+        },
+        {
+          label: "Максимум",
+          price: 28000,
+          days: 8,
+          short: "Генератор КП + мини-CRM команды",
+          includes: [
+            "Полный генератор КП + единая база клиентов и статусы сделок",
+            "Несколько шаблонов под разные ниши/услуги компании",
+            "Развёртывание на вашем сервере TimeWeb и обучение менеджеров"
+          ]
+        }
+      ]
+    }
+  };
+
   var HERO_SLIDES = [
     {
       id: "landing",
       status: "Запуск до Нового года · ИП",
       title: "Одностраничный сайт",
-      price: "от 12 000 ₽",
-      desc: "Быстрый лендинг с калькулятором и заявками в Telegram за 3–4 дня",
+      price: "от 7 000 ₽",
+      desc: "6–8 блоков, адаптив под телефон и заявки в Telegram за 3–4 дня",
       img: "./assets/card-site.jpg"
     },
     {
       id: "multi",
-      status: "Для клиник, строек и B2B · ИП",
+      status: "6–12 страниц · Для компаний",
       title: "Многостраничный сайт",
-      price: "от 20 000 ₽",
-      desc: "4–9 страниц под услуги, каталог, цены и SEO (как «Миллиметр»)",
+      price: "от 15 000 ₽",
+      desc: "Отдельные страницы услуг, каталог, цены и SEO (как «Миллиметр»)",
       img: "./assets/card-site.jpg"
     },
     {
       id: "tma",
       status: "Хит 2026 · Прямо в Telegram",
       title: "Боты и Mini Apps",
-      price: "от 12 000 ₽",
+      price: "от 9 000 ₽",
       desc: "Витрина, калькулятор, запись и приём оплат внутри Telegram",
       img: "./assets/card-tma.jpg"
     }
@@ -37,27 +236,25 @@
     {
       id: "landing",
       calcType: "landing",
-      tag: "Хит · Лендинг",
+      tag: "Хит · 6–8 блоков",
       title: "Одностраничный сайт",
-      short: "Продающий лендинг под рекламу с мобильной версией и заявками в TG",
+      short: "Продающий лендинг: от 3–4 экранов (Пилот) до 9–12 блоков (Максимум)",
       desc: "Быстрый одностраничный сайт без тяжёлых конструкторов: идеально открывается с телефона, заявки сразу приходят вам в Telegram.",
       format: "Лендинг на чистом коде + TimeWeb",
-      price: 12000,
+      price: 7000,
       term: "3–4 дня",
-      days: 3,
       img: "./assets/card-site.jpg"
     },
     {
       id: "multi",
       calcType: "multi",
-      tag: "Для компаний",
+      tag: "6–7 страниц",
       title: "Многостраничный сайт",
-      short: "4–9 страниц: услуги, каталог, прайс, о компании и контакты",
-      desc: "Полноценный корпоративный сайт для клиник, строек, услуг и B2B (пример — стоматология «Миллиметр» во вкладке «Работы»).",
-      format: "Многостраничный сайт (4–9 страниц)",
-      price: 20000,
-      term: "5–7 дней",
-      days: 5,
+      short: "От 3–4 до 12 страниц: услуги, каталог, цены, кейсы и контакты",
+      desc: "Полноценный сайт для клиник, строек, услуг и B2B (пример — 9-страничная стоматология «Миллиметр» во вкладке «Работы»).",
+      format: "Многостраничный сайт (3–12 страниц)",
+      price: 15000,
+      term: "5–6 дней",
       img: "./assets/card-site.jpg"
     },
     {
@@ -66,11 +263,10 @@
       tag: "Заявки 24/7",
       title: "Telegram-бот",
       short: "Квиз, расчёт цены, онлайн-запись и передача заявок менеджеру",
-      desc: "Бот консультирует клиентов даже ночью, считает предварительную цену и мгновенно отправляет тёплый лид вам в чат или CRM.",
+      desc: "Бот консультирует клиентов даже ночью, собирает ответы на вопросы и мгновенно отправляет тёплый лид вам в чат.",
       format: "Telegram-бот + хостинг и уведомления",
-      price: 12000,
+      price: 9000,
       term: "3–4 дня",
-      days: 3,
       img: "./assets/card-bot.jpg"
     },
     {
@@ -81,9 +277,8 @@
       short: "Каталог, калькулятор, запись или мини-CRM прямо внутри Telegram",
       desc: "Такое же интерактивное приложение, в котором вы сейчас находитесь: открывается за секунду без скачивания из App Store.",
       format: "WebApp внутри Telegram (iOS / Android)",
-      price: 22000,
+      price: 15000,
       term: "5–6 дней",
-      days: 5,
       img: "./assets/card-tma.jpg"
     },
     {
@@ -91,12 +286,11 @@
       calcType: "tool",
       tag: "B2B · Кейс 700к",
       title: "Генератор КП / CRM",
-      short: "Автоматическая сборка дизайнерских PDF-КП A4 и учёт заявок",
+      short: "Автоматическая сборка дизайнерских PDF-КП A4 на 7–10 листов",
       desc: "Менеджер вводит цифры — через минуту получает презентабельное КП A4 вместо ручной возни в Word и Excel.",
       format: "Веб-инструмент на TimeWeb для команды",
-      price: 25000,
-      term: "5–7 дней",
-      days: 5,
+      price: 18000,
+      term: "5–6 дней",
       img: "./assets/card-kp.jpg"
     },
     {
@@ -104,37 +298,59 @@
       calcType: "landing",
       tag: "Быстрый пилот",
       title: "Починка / Калькулятор",
-      short: "Починю сайт под телефон или встрою калькулятор на текущий сайт",
-      desc: "Быстрый входной пилот за 1–2 дня: убираю дыры в мобильной версии (где сливается реклама) или добавляю расчёт цены.",
+      short: "Починю мобильную версию или встрою калькулятор на текущий сайт",
+      desc: "Быстрый входной пилот за 1–2 дня: убираю ошибки на телефоне, из-за которых сливается реклама, или добавляю расчёт стоимости.",
       format: "Точечная доработка текущего сайта",
-      price: 7000,
+      price: 6000,
       term: "1–2 дня",
-      days: 2,
-      img: "./assets/card-tma.jpg"
+      img: "./assets/card-tma.jpg",
+      customScales: [
+        {
+          label: "Пилот",
+          price: 4000,
+          days: 1,
+          short: "Точечная починка за 1 день",
+          includes: [
+            "Исправление 1–2 сломанных блоков или кнопки записи на телефоне",
+            "Проверка отправки формы заявки",
+            "Срок выполнения — 1 день"
+          ]
+        },
+        {
+          label: "Стандарт",
+          price: 6000,
+          days: 2,
+          short: "Адаптив или калькулятор на сайт",
+          includes: [
+            "Полная починка мобильной версии сайта + ускорение загрузки",
+            "ИЛИ встраивание интерактивного калькулятора на текущий сайт",
+            "Тестирование на iPhone и Android"
+          ]
+        },
+        {
+          label: "Максимум",
+          price: 9000,
+          days: 3,
+          short: "Адаптив + калькулятор + заявки TG",
+          includes: [
+            "Пересборка мобильной версии всего сайта",
+            "Интерактивный калькулятор сметы под ваши услуги",
+            "Мгновенная отправка всех заявок прямо в Telegram"
+          ]
+        }
+      ]
     }
   ];
 
-  var CALC_TYPES = {
-    landing: { name: "Одностраничный сайт", base: 12000, days: 3, img: "./assets/card-site.jpg" },
-    multi: { name: "Многостраничный сайт", base: 20000, days: 5, img: "./assets/card-site.jpg" },
-    bot: { name: "Telegram-бот", base: 12000, days: 3, img: "./assets/card-bot.jpg" },
-    tma: { name: "Telegram Mini App", base: 22000, days: 5, img: "./assets/card-tma.jpg" },
-    tool: { name: "Генератор КП / CRM", base: 25000, days: 5, img: "./assets/card-kp.jpg" }
-  };
-
-  var SCALES = [
-    { key: "mvp", label: "Пилот", mult: 0.75, daysDelta: -1, desc: "Быстрый старт и тест гипотезы" },
-    { key: "std", label: "Стандарт", mult: 1.0, daysDelta: 0, desc: "Готовый продукт под ключ" },
-    { key: "pro", label: "Максимум", mult: 1.5, daysDelta: 2, desc: "Расширенная логика и доп. экраны" }
-  ];
-
+  // Модули: с Лендинг Стандарт (7 000) + Калькулятор (2 000) + Заявки TG (1 000) = ровно 10 000 ₽!
+  // С Многостраничный Стандарт (15 000) + Калькулятор (2 000) + Заявки TG (1 000) = ровно 18 000 ₽!
   var MODULES = [
-    { key: "calc", name: "Калькулятор цены / квиз", sub: "Интерактивный расчёт сметы (+1 день)", price: 5000, days: 1 },
-    { key: "tglead", name: "Заявки сразу в Telegram", sub: "Мгновенное уведомление в ваш чат", price: 3000, days: 0 },
-    { key: "crm", name: "Интеграция с CRM / Таблицей", sub: "Передача лидов без ручного переноса (+1 дн.)", price: 6000, days: 1 },
-    { key: "pay", name: "Онлайн-оплата (ЮKassa / СБП)", sub: "Приём оплат внутри сайта или бота (+1 дн.)", price: 6000, days: 1 },
-    { key: "host", name: "Запуск на TimeWeb + домен", sub: "Полная настройка хостинга под ключ", price: 3000, days: 0 },
-    { key: "support", name: "Поддержка 1 месяц", sub: "Правки, обновление акций и присмотр", price: 7000, days: 0, monthly: true }
+    { key: "calc", name: "Калькулятор цены / квиз", sub: "Интерактивный расчёт стоимости (+1 день)", price: 2000, days: 1 },
+    { key: "tglead", name: "Заявки сразу в Telegram", sub: "Мгновенное уведомление в ваш чат", price: 1000, days: 0 },
+    { key: "crm", name: "Интеграция с CRM / Таблицей", sub: "Передача лидов без ручного переноса (+1 дн.)", price: 4000, days: 1 },
+    { key: "pay", name: "Онлайн-оплата (ЮKassa / СБП)", sub: "Приём оплат внутри сайта или бота (+1 дн.)", price: 4000, days: 1 },
+    { key: "host", name: "Запуск на TimeWeb + домен", sub: "Полная настройка хостинга под ключ", price: 2000, days: 0 },
+    { key: "support", name: "Поддержка 1 месяц", sub: "Правки, обновление акций и присмотр", price: 5000, days: 0, monthly: true }
   ];
 
   var state = {
@@ -172,10 +388,6 @@
 
   function formatRub(n) {
     return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
-  }
-
-  function round500(n) {
-    return Math.round(n / 500) * 500;
   }
 
   var toastTimer = null;
@@ -217,17 +429,29 @@
     else window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  // Opens direct Telegram DM to @eastwave_shop with prefilled text
   function openDirectMessage(prefillText) {
     haptic("success");
     var url = "https://t.me/" + CONFIG.telegramUsername;
-    if (prefillText) {
-      url += "?text=" + encodeURIComponent(prefillText);
-    }
-    if (tg && typeof tg.openTelegramLink === "function") {
-      tg.openTelegramLink(url);
-    } else {
-      window.open(url, "_blank", "noopener,noreferrer");
+    if (prefillText) url += "?text=" + encodeURIComponent(prefillText);
+    if (tg && typeof tg.openTelegramLink === "function") tg.openTelegramLink(url);
+    else window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function getScalesForService(service) {
+    return service.customScales ? service.customScales : CALC_TYPES[service.calcType].scales;
+  }
+
+  function renderScopeList(headId, listId, scaleObj) {
+    var head = document.getElementById(headId);
+    var list = document.getElementById(listId);
+    if (head) head.textContent = "Что входит в «" + scaleObj.label + "» (" + scaleObj.short + "):";
+    if (list) {
+      list.innerHTML = "";
+      scaleObj.includes.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        list.appendChild(li);
+      });
     }
   }
 
@@ -288,19 +512,21 @@
   }
 
   function getServiceQuote(service, tariffIdx) {
-    var sc = SCALES[tariffIdx];
-    var fullPrice = round500(service.price * sc.mult);
-    var fullDaysMin = Math.max(1, service.days + sc.daysDelta);
-    var basePrice = round500(fullPrice * 0.78);
-    var baseDaysMin = Math.max(1, fullDaysMin - 1);
+    var scales = getScalesForService(service);
+    var sc = scales[tariffIdx];
+    var baseSc = scales[Math.max(0, tariffIdx - 1)];
+    var basePrice = tariffIdx > 0 ? baseSc.price : Math.round((sc.price * 0.8) / 500) * 500;
+    var baseDays = tariffIdx > 0 ? baseSc.days : Math.max(1, sc.days - 1);
     return {
       typeName: service.title,
       scaleLabel: sc.label,
-      corePrice: fullPrice,
+      scaleShort: sc.short,
+      includes: sc.includes,
+      corePrice: sc.price,
       basePrice: basePrice,
-      baseDays: baseDaysMin + "–" + (baseDaysMin + 1) + " дн.",
-      fullPrice: fullPrice,
-      fullDays: fullDaysMin + "–" + (fullDaysMin + 1) + " дн.",
+      baseDays: baseDays + "–" + (baseDays + 1) + " дн.",
+      fullPrice: sc.price,
+      fullDays: sc.days + "–" + (sc.days + 1) + " дн.",
       selected: []
     };
   }
@@ -308,18 +534,17 @@
   function renderServiceTariffs() {
     var s = state.activeService;
     if (!s) return;
+    var scales = getScalesForService(s);
     var row = document.getElementById("sd-tariffs");
     row.innerHTML = "";
-    SCALES.forEach(function (sc, idx) {
-      var price = round500(s.price * sc.mult);
-      var days = Math.max(1, s.days + sc.daysDelta);
+    scales.forEach(function (sc, idx) {
       var card = document.createElement("button");
       card.type = "button";
       card.className = "tariff-card" + (idx === state.activeTariffIdx ? " active" : "");
       card.innerHTML =
         '<div class="tf-name">' + sc.label + '</div>' +
-        '<div class="tf-price">' + formatRub(price) + '</div>' +
-        '<div class="tf-days">' + days + '–' + (days + 1) + ' дн.</div>';
+        '<div class="tf-price">' + formatRub(sc.price) + '</div>' +
+        '<div class="tf-days">' + sc.days + '–' + (sc.days + 1) + ' дн.</div>';
       card.addEventListener("click", function () {
         state.activeTariffIdx = idx;
         renderServiceTariffs();
@@ -327,6 +552,9 @@
       });
       row.appendChild(card);
     });
+
+    var activeScale = scales[state.activeTariffIdx];
+    renderScopeList("sd-scope-head", "sd-scope-list", activeScale);
 
     var q = getServiceQuote(s, state.activeTariffIdx);
     document.getElementById("sd-price").textContent = formatRub(q.fullPrice);
@@ -357,9 +585,7 @@
   // ==================== CALCULATOR ====================
   function computeCalcQuote() {
     var ct = CALC_TYPES[state.calcType];
-    var sc = SCALES[state.scaleIdx];
-    var corePrice = round500(ct.base * sc.mult);
-    var coreDays = Math.max(2, ct.days + sc.daysDelta);
+    var sc = ct.scales[state.scaleIdx];
     var addPrice = 0;
     var addDays = 0;
     var selected = [];
@@ -372,15 +598,17 @@
       }
     });
 
-    var fullPrice = corePrice + addPrice;
-    var fullDaysMin = coreDays + addDays;
-    var basePrice = addPrice > 0 ? corePrice : round500(corePrice * 0.78);
-    var baseDaysMin = Math.max(2, coreDays - (addPrice > 0 ? 0 : 1));
+    var fullPrice = sc.price + addPrice;
+    var fullDaysMin = sc.days + addDays;
+    var basePrice = addPrice > 0 ? sc.price : ct.scales[Math.max(0, state.scaleIdx - 1)].price;
+    var baseDaysMin = addPrice > 0 ? sc.days : Math.max(1, sc.days - 1);
 
     return {
       typeName: ct.name,
       scaleLabel: sc.label,
-      corePrice: corePrice,
+      scaleShort: sc.short,
+      includes: sc.includes,
+      corePrice: sc.price,
       basePrice: basePrice,
       baseDays: baseDaysMin + "–" + (baseDaysMin + 1) + " дн.",
       fullPrice: fullPrice,
@@ -391,12 +619,12 @@
 
   function renderCalculator() {
     var ct = CALC_TYPES[state.calcType];
-    var sc = SCALES[state.scaleIdx];
+    var sc = ct.scales[state.scaleIdx];
     var q = computeCalcQuote();
 
     document.getElementById("calc-hero-img").src = ct.img;
     document.getElementById("scale-title").textContent = sc.label;
-    document.getElementById("scale-sub").textContent = sc.desc;
+    document.getElementById("scale-sub").textContent = sc.short;
 
     var slider = document.getElementById("scale-slider");
     slider.value = state.scaleIdx;
@@ -408,7 +636,10 @@
     });
     document.querySelectorAll(".s-chip").forEach(function (b, idx) {
       b.classList.toggle("active", idx === state.scaleIdx);
+      b.textContent = ct.scales[idx].label + " · " + formatRub(ct.scales[idx].price);
     });
+
+    renderScopeList("calc-scope-head", "calc-scope-list", sc);
 
     var cnt = q.selected.length;
     document.getElementById("calc-summary-label").textContent = "Итого за " + q.typeName + " (" + cnt + " мод.)";
@@ -438,7 +669,7 @@
   }
 
   // ==================== KP SHEET & HISTORY ====================
-  var HISTORY_KEY = "sasha_ny_tma_history_v3";
+  var HISTORY_KEY = "sasha_ny_tma_history_v4";
   function loadHistory() {
     try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) { return []; }
   }
@@ -490,13 +721,16 @@
     var client = state.clientName.trim();
     var lines = [];
     lines.push(client ? "Расчёт проекта для: " + client : "Предварительный расчёт проекта");
-    lines.push("Задача: " + q.typeName + " (" + q.scaleLabel + ")");
+    lines.push("Задача: " + q.typeName + " — " + q.scaleLabel + " (" + q.scaleShort + ")");
+    lines.push("");
+    lines.push("Что входит в основу:");
+    q.includes.forEach(function (line) {
+      lines.push("• " + line);
+    });
     lines.push("");
     lines.push("Вариант 1 — Базовый: " + formatRub(q.basePrice) + " (" + q.baseDays + ")");
-    lines.push("• Основная сборка без доп. модулей, быстрый запуск");
-    lines.push("");
     lines.push("Вариант 2 — Полный: " + formatRub(q.fullPrice) + " (" + q.fullDays + ")");
-    lines.push("• Основа (" + q.typeName + "): " + formatRub(q.corePrice));
+    lines.push("• Основа (" + q.scaleLabel + "): " + formatRub(q.corePrice));
     q.selected.forEach(function (m) {
       lines.push("• " + m.name + ": +" + formatRub(m.price) + (m.monthly ? "/мес" : ""));
     });
@@ -518,7 +752,8 @@
     document.getElementById("kp-full-days").textContent = q.fullDays;
 
     var br = document.getElementById("kp-breakdown");
-    br.innerHTML = '<div class="kp-line"><span>Основа (' + q.typeName + ')</span><span class="kp-val">' + formatRub(q.corePrice) + '</span></div>';
+    br.innerHTML =
+      '<div class="kp-line"><span>Основа (' + q.scaleShort + ')</span><span class="kp-val">' + formatRub(q.corePrice) + '</span></div>';
     q.selected.forEach(function (m) {
       var d = document.createElement("div");
       d.className = "kp-line";
@@ -651,7 +886,6 @@
     switchNav("calc");
   });
 
-  // Exact price match when opening KP from Service Detail sheet!
   document.getElementById("sd-get-kp").addEventListener("click", function () {
     if (state.activeService) {
       var q = getServiceQuote(state.activeService, state.activeTariffIdx);
@@ -730,12 +964,16 @@
   renderHistory();
   initSnow();
 
-  // Optional URL params for visual verification
+  // Optional URL params for visual check
   try {
     var p = new URLSearchParams(window.location.search);
     var pNav = p.get("nav");
     if (pNav === "shop" || pNav === "calc" || pNav === "works") switchNav(pNav);
-    if (p.get("detail") === "landing") openServiceSheet(SERVICES[0]);
-    if (p.get("kp") === "1") openKpSheet(computeCalcQuote(), false);
+    var pType = p.get("type");
+    if (pType && CALC_TYPES[pType]) {
+      state.calcType = pType;
+      renderCalculator();
+    }
+    if (p.get("detail") === "multi") openServiceSheet(SERVICES[1]);
   } catch (e) {}
 })();

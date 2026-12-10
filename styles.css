@@ -675,6 +675,52 @@ html, body {
   color: var(--orange);
 }
 
+.scope-box {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  background: var(--bg);
+  border: 1px solid rgba(255, 120, 56, 0.28);
+  border-radius: 14px;
+  padding: 12px 13px;
+}
+
+.panel .scope-box {
+  margin-bottom: 0;
+}
+
+.scope-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 7px;
+}
+
+.scope-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.scope-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.38;
+}
+
+.scope-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
 .total-top {
   display: flex;
   justify-content: space-between;
